@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Live - Live Matches Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="trophy" class="h-8 w-8 text-green-600"></i>
+                        <h1 class="text-2xl font-bold text-gray-900">Football Live</h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <div class="relative">
+                        <select id="languageSelect" class="appearance-none bg-white border border-gray-300 rounded-md pl-3 pr-8 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 mr-2">
+                            <option value="en">English</option>
+                            <option value="ar">العربية</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                            <i data-lucide="languages" class="h-4 w-4 text-gray-500"></i>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search teams..."
+                            class="pl-10 w-64 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                        />
+                    </div>
+                    <div class="relative flex items-center group">
+                        <i data-lucide="filter" class="absolute left-3 h-5 w-5 text-gray-400 group-hover:text-green-600 transition-colors"></i>
+                        <select id="leagueFilter" class="appearance-none bg-white border border-gray-300 rounded-md pl-10 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all hover:border-green-400 cursor-pointer">
+                            <option value="All Leagues">All Leagues</option>
+                            <option value="Premier League">Premier League</option>
+                            <option value="La Liga">La Liga</option>
+                            <option value="Bundesliga">Bundesliga</option>
+                            <option value="Ligue 1">Ligue 1</option>
+                            <option value="Serie A">Serie A</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="absolute right-2 h-4 w-4 text-gray-400 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2" data-i18n="live_matches">Live Matches</h2>
+            <p class="text-gray-600" data-i18n="live_matches_description">Stay updated with real-time football matches from around the world</p>
+        </div>
+
+        <!-- Matches Grid -->
+        <div id="matchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Matches will be populated by JavaScript -->
+        </div>
+
+        <!-- No matches message -->
+        <div id="noMatches" class="hidden text-center py-12">
+            <i data-lucide="frown" class="h-12 w-12 mx-auto text-gray-400 mb-4"></i>
+            <h3 class="text-lg font-medium text-gray-900" data-i18n="no_matches">No matches found</h3>
+            <p class="mt-1 text-gray-500" data-i18n="adjust_search">Try adjusting your search or filter criteria</p>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="matchModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold">Match Details</h3>
+                    <button id="closeModal" class="text-gray-400 hover:text-gray-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Tabs -->
+                <div class="mb-6">
+                    <div class="flex border-b">
+                        <button class="tab-btn active px-4 py-2 font-medium text-green-600 border-b-2 border-green-600" data-tab="overview">Overview</button>
+                        <button class="tab-btn px-4 py-2 font-medium text-gray-500 hover:text-gray-700" data-tab="stats">Statistics</button>
+                        <button class="tab-btn px-4 py-2 font-medium text-gray-500 hover:text-gray-700" data-tab="lineups">Lineups</button>
+                    </div>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="tabContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
